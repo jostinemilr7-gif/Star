@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Seeker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login-screen" class="screen active">
+    <h1 class="login-title">Star Seeker ⭐</h1>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="Correo electrónico" required>
+      <input type="password" id="login-password" placeholder="Contraseña" required>
+      <button type="submit">Iniciar Sesión</button>
+      <p>¿No tienes cuenta? <a href="#" id="go-register">Regístrate</a></p>
+    </form>
+  </div>
+
+  <!-- Registro -->
+  <div id="register-screen" class="screen">
+    <h1>Crear Cuenta</h1>
+    <form id="register-form">
+      <div class="profile-pic-container">
+        <img id="profile-preview" src="https://via.placeholder.com/120" alt="Foto de perfil">
+        <input type="file" id="profile-pic-input" accept="image/*" hidden>
+      </div>
+
+      <input type="text" id="reg-name" placeholder="Nombre completo" required>
+      <input type="number" id="reg-age" placeholder="Edad" min="18" max="65" required>
+      <select id="reg-gender" required>
+        <option value="">Selecciona género</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Masculino">Masculino</option>
+      </select>
+      <input type="text" id="reg-city" placeholder="Ciudad" required>
+      <input type="tel" id="reg-phone" placeholder="Número de teléfono" required>
+      <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+      <input type="password" id="reg-password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
+      <textarea id="reg-experience" placeholder="Experiencia laboral" maxlength="500"></textarea>
+      <input type="text" id="reg-academic" placeholder="Nivel académico" required>
+      <textarea id="reg-aspirations" placeholder="Aspiraciones profesionales" maxlength="300"></textarea>
+
+      <label>Habilidades blandas:</label>
+      <div class="skills-chips">
+        <label class="chip"><input type="checkbox" value="Liderazgo"> Liderazgo</label>
+        <label class="chip"><input type="checkbox" value="Comunicación"> Comunicación</label>
+        <label class="chip"><input type="checkbox" value="Trabajo en equipo"> Trabajo en equipo</label>
+        <label class="chip"><input type="checkbox" value="Creatividad"> Creatividad</label>
+      </div>
+
+      <div id="progress-container">
+        <div id="progress-bar"></div>
+      </div>
+      <button type="submit">Crear Cuenta</button>
+      <p>¿Ya tienes cuenta? <a href="#" id="go-login">Inicia Sesión</a></p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="home-screen" class="screen">
+    <header>
+      <h1>Star Seeker ⭐</h1>
+      <button id="logout-btn">Cerrar Sesión</button>
+    </header>
+
+    <div class="filters-container">
+      <input type="text" id="search-input" placeholder="Buscar por nombre, habilidades o ciudad...">
+      <select id="filter-city">
+        <option value="">Todas las ciudades</option>
+      </select>
+      <select id="filter-gender">
+        <option value="">Todos los géneros</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Masculino">Masculino</option>
+      </select>
+      <select id="filter-skill">
+        <option value="">Todas las habilidades</option>
+        <option value="Liderazgo">Liderazgo</option>
+        <option value="Comunicación">Comunicación</option>
+        <option value="Trabajo en equipo">Trabajo en equipo</option>
+        <option value="Creatividad">Creatividad</option>
+      </select>
+    </div>
+
+    <h2>Perfiles Estrella</h2>
+    <div id="candidates-list" class="candidates-grid"></div>
+    <div id="loading">Cargando más candidatos...</div>
+  </div>
+
+  <!-- Detalle del candidato -->
+  <div id="detail-screen" class="screen">
+    <button id="back-home">⬅ Volver</button>
+    <div id="candidate-detail"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
